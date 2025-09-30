@@ -1,0 +1,7 @@
+Create a Mac app using swift that allows the user to use custom AI image models in a playground setting, as well as in an API setting. The app should be easy to use and intuitive, with fresh, responsive and modern design.
+
+Along with each file to output, provide a clear and easy to understand file structure.
+
+Ensure the application works first try and won't require any extra tweaking.
+
+The application should take advantage of every apple silicon acceleration technique available, and fully utilize every feature.

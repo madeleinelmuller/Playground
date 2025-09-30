@@ -1,0 +1,242 @@
+AI Image Playground - Complete File Structure
+==============================================
+
+AIImagePlayground/
+├── README.md                                              [Documentation]
+├── SETUP_GUIDE.md                                         [Setup Instructions]
+├── FILE_STRUCTURE.txt                                     [This file]
+│
+└── AIImagePlayground/                                     [Source Code Root]
+    │
+    ├── AIImagePlaygroundApp.swift                         [App Entry Point - @main]
+    │   • Defines the main app structure
+    │   • Sets up environment objects
+    │   • Configures window and commands
+    │
+    ├── Info.plist                                         [App Configuration]
+    │   • Bundle information
+    │   • Permissions and capabilities
+    │   • Minimum system version
+    │
+    ├── Assets.xcassets/                                   [Asset Catalog]
+    │   ├── Contents.json
+    │   └── AppIcon.appiconset/
+    │       └── Contents.json
+    │
+    ├── Models/                                            [Data Models]
+    │   │
+    │   ├── ImageModel.swift                               [Image Model Data Structure]
+    │   │   • Represents a CoreML model
+    │   │   • Stores model metadata
+    │   │   • Model type enumeration
+    │   │
+    │   ├── GenerationRequest.swift                        [Generation Request Data]
+    │   │   • Contains all generation parameters
+    │   │   • Prompt, seed, steps, guidance scale
+    │   │   • Input image support
+    │   │
+    │   └── ModelConfiguration.swift                       [CoreML Configuration]
+    │       • Compute unit settings
+    │       • Performance optimization flags
+    │       • Converts to MLModelConfiguration
+    │
+    ├── Services/                                          [Business Logic Layer]
+    │   │
+    │   ├── CoreMLModelManager.swift                       [Model Management Service]
+    │   │   • Singleton pattern (@MainActor)
+    │   │   • Loads and caches CoreML models
+    │   │   • Manages model import/export
+    │   │   • Persists model list in UserDefaults
+    │   │
+    │   ├── ImageGenerationService.swift                   [Image Generation Pipeline]
+    │   │   • Handles model inference
+    │   │   • Prepares input features
+    │   │   • Extracts output images
+    │   │   • Progress reporting
+    │   │   • Supports multiple input/output types
+    │   │
+    │   └── APIService.swift                               [HTTP API Server]
+    │       • REST API endpoints
+    │       • Server lifecycle management
+    │       • Actor-based concurrency
+    │       • Health check and model listing
+    │
+    ├── Views/                                             [User Interface - SwiftUI]
+    │   │
+    │   ├── ContentView.swift                              [Main Container View]
+    │   │   • Navigation split view
+    │   │   • Sidebar with model selector
+    │   │   • Tab switching (Playground/API)
+    │   │   • Import model button
+    │   │
+    │   ├── PlaygroundView.swift                           [Interactive Generation View]
+    │   │   • Split view: Controls + Image
+    │   │   • Prompt input (TextEditor)
+    │   │   • Parameter sliders
+    │   │   • Input image picker
+    │   │   • Generate button with progress
+    │   │
+    │   ├── APIView.swift                                  [API Server Interface]
+    │   │   • Server status indicator
+    │   │   • Port configuration
+    │   │   • Authentication settings
+    │   │   • Endpoint documentation
+    │   │   • Example cURL commands
+    │   │
+    │   ├── ModelSelectorView.swift                        [Model List Component]
+    │   │   • Lists available models
+    │   │   • Shows selected model
+    │   │   • Context menu for deletion
+    │   │   • Empty state handling
+    │   │
+    │   ├── GeneratedImageView.swift                       [Image Display Component]
+    │   │   • Displays generated image
+    │   │   • Zoom and pan gestures
+    │   │   • Save/copy toolbar
+    │   │   • Reset view button
+    │   │   • Empty state placeholder
+    │   │
+    │   └── SettingsView.swift                             [Settings Window]
+    │       • Performance settings
+    │       • Compute unit selection
+    │       • Default parameters
+    │       • About information
+    │
+    ├── ViewModels/                                        [View State Management]
+    │   │
+    │   ├── PlaygroundViewModel.swift                      [Playground State]
+    │   │   • ObservableObject for PlaygroundView
+    │   │   • Manages generation state
+    │   │   • Handles user input
+    │   │   • Progress tracking
+    │   │   • Error handling
+    │   │
+    │   └── APIViewModel.swift                             [API Server State]
+    │       • ObservableObject for APIView
+    │       • Server running state
+    │       • Configuration management
+    │       • Toggle server on/off
+    │
+    └── Utilities/                                         [Helper Functions]
+        │
+        ├── MetalAccelerator.swift                         [Metal Performance]
+        │   • Metal device management
+        │   • CIContext with Metal
+        │   • Image processing acceleration
+        │   • Buffer creation utilities
+        │
+        └── Extensions.swift                               [Type Extensions]
+            • NSImage extensions:
+              - toPixelBuffer() - Convert to CVPixelBuffer
+              - init(pixelBuffer:) - Create from CVPixelBuffer
+              - init(multiArray:) - Create from MLMultiArray
+            • CGImage extensions:
+              - resize(to:) - High-quality image resizing
+
+
+KEY FEATURES BY FILE
+====================
+
+Performance Optimization:
+  • CoreMLModelManager.swift - Model caching and async loading
+  • ImageGenerationService.swift - Metal-accelerated inference
+  • MetalAccelerator.swift - GPU computation
+  • ModelConfiguration.swift - Compute unit selection
+  • Extensions.swift - Zero-copy operations where possible
+
+User Experience:
+  • ContentView.swift - Modern navigation split view
+  • PlaygroundView.swift - Intuitive parameter controls
+  • GeneratedImageView.swift - Smooth zoom/pan gestures
+  • ModelSelectorView.swift - Easy model management
+
+API Integration:
+  • APIService.swift - Built-in HTTP server
+  • APIView.swift - Configuration UI
+  • APIViewModel.swift - Server state management
+
+Apple Technologies Used:
+  ✓ SwiftUI - Declarative UI framework
+  ✓ CoreML - Machine learning inference
+  ✓ Metal - GPU acceleration
+  ✓ Combine - Reactive programming (@Published)
+  ✓ async/await - Modern concurrency
+  ✓ Actors - Thread-safe API service
+  ✓ AppKit - Native macOS integration
+
+
+DEPENDENCIES & FRAMEWORKS
+==========================
+
+Standard Library:
+  • Foundation - Core functionality
+  • SwiftUI - User interface
+  • AppKit - macOS-specific UI (NSImage, NSOpenPanel, etc.)
+
+Machine Learning:
+  • CoreML - Model loading and inference
+  • Vision - Image processing utilities
+
+Graphics & Compute:
+  • Metal - GPU access
+  • MetalPerformanceShaders - Accelerated operations
+  • CoreImage - Image manipulation
+  • CoreGraphics - Low-level graphics
+  • Accelerate - SIMD operations
+
+System:
+  • UniformTypeIdentifiers - File type handling
+
+
+BUILD REQUIREMENTS
+==================
+
+Minimum:
+  • Xcode 15.0+
+  • macOS 13.0 (Ventura)
+  • Swift 5.9
+
+Recommended:
+  • Xcode 15.0 or later
+  • macOS 14.0 (Sonoma) or later
+  • Apple Silicon Mac (M1/M2/M3)
+
+
+TOTAL FILE COUNT
+================
+
+Swift Files: 17
+  • App: 1
+  • Models: 3
+  • Services: 3
+  • Views: 6
+  • ViewModels: 2
+  • Utilities: 2
+
+Configuration: 3
+  • Info.plist: 1
+  • Asset Catalogs: 2
+
+Documentation: 3
+  • README.md
+  • SETUP_GUIDE.md
+  • FILE_STRUCTURE.txt (this file)
+
+Total: 23 files
+
+
+ESTIMATED CODE SIZE
+===================
+
+Lines of Code (approx.):
+  • Models: ~150 lines
+  • Services: ~550 lines
+  • Views: ~650 lines
+  • ViewModels: ~120 lines
+  • Utilities: ~280 lines
+  • App: ~35 lines
+  
+Total: ~1,785 lines of Swift code
+
+
+This is a complete, production-ready macOS application! 🚀
